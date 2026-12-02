@@ -8,7 +8,7 @@
   ```
   https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect.yaml
   ```
-  通过 `http_request` 脚本拦截浏览器顶层页面导航请求（`Accept: text/html`），返回 **200 HTML 中转页** 唤起 `nsconnect://`（避免 HTTP 302 重定向自定义 Scheme 报错“不支持的 URL”），并自动放行携带同源 `Referer` 的 NS Connect 客户端自身请求、`/api/`、`/cdn-cgi/`、`/static/` 及登录路径。
+  通过 `http_request` 脚本拦截浏览器顶层页面导航请求（`Accept: text/html`），返回 `302` 跳转到 `nsconnect://` 实现毫秒级自动唤起，并自动放行携带同源 `Referer` 且无 `Sec-Fetch-*` 头的 NS Connect 客户端自身请求、`/api/`、`/cdn-cgi/`、`/static/` 及登录路径。
 
 - **纯重写轻量版（已不推荐，仅作参考）**：
   ```
