@@ -254,8 +254,10 @@ export default async function (ctx) {
     return;
   }
 
-  // 放行 NS Connect 客户端自身请求（固定携带 Referer: https://www.nodeseek.com/）及站内跳转
-  if (isNodeSeekReferer(getHeader(headers, 'referer'))) {
+  // NS Connect 客户端的 URLSession 请求不带 Sec-Fetch-* 头，且固定携带同源 Referer；
+  // 浏览器站内导航虽也带同源 Referer，但会携带 Sec-Fetch-Mode: navigate 与 Sec-Fetch-Dest: document
+  const isBrowserNavigation = fetchMode === 'navigate' && fetchDest === 'document';
+  if (!isBrowserNavigation && isNodeSeekReferer(getHeader(headers, 'referer'))) {
     return;
   }
 
