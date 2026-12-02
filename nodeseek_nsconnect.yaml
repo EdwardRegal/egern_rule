@@ -1,16 +1,15 @@
-name: "NodeSeek 跳转 NS Connect"
-description: "在浏览器打开 NodeSeek 网页时自动跳转到 NS Connect (nsconnect://) 客户端，支持帖子、用户主页、搜索及首页唤醒"
-
-mitm:
-  hostnames:
-    includes:
-      - "nodeseek.com"
-      - "www.nodeseek.com"
+name: NodeSeek 跳转 NS Connect
+description: 在浏览器打开 NodeSeek 网页时自动跳转到 NS Connect (nsconnect://) 客户端，支持帖子、用户主页、搜索及首页唤醒
 
 scriptings:
   - http_request:
-      name: "NodeSeek 跳转 NS Connect"
-      match: "^https?://(?:www\\.)?nodeseek\\.com/"
-      script_url: "https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect.js"
+      name: NodeSeek 跳转 NS Connect
+      match: ^https?://(?:www\.)?nodeseek\.com/
+      script_url: https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect.js
       body_required: false
-      timeout: 5
+      timeout: 10
+
+mitm:
+  hostnames:
+    - nodeseek.com
+    - www.nodeseek.com

@@ -3,9 +3,8 @@ description: "无需外部 JS 脚本，通过 URL 重写将 NodeSeek 网页 302 
 
 mitm:
   hostnames:
-    includes:
-      - "nodeseek.com"
-      - "www.nodeseek.com"
+    - nodeseek.com
+    - www.nodeseek.com
 
 url_rewrites:
   # 帖子详情页（含页码）
