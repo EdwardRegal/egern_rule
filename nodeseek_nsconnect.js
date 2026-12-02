@@ -5,16 +5,25 @@
  */
 
 /**
- * 将请求头键名统一转为小写，兼容不同大小写格式
- * @param {Record<string, string>} headers
- * @returns {Record<string, string>}
+ * 兼容 Egern Headers 对象与普通对象，大小写无关地读取请求头
+ * @param {any} headers
+ * @param {string} name
+ * @returns {string}
  */
-function normalizeHeaders(headers) {
-  const result = {};
-  for (const key of Object.keys(headers)) {
-    result[key.toLowerCase()] = String(headers[key]);
+function getHeader(headers, name) {
+  if (!headers) return '';
+  if (typeof headers.get === 'function') {
+    const val = headers.get(name);
+    return val == null ? '' : String(val);
   }
-  return result;
+  const target = name.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === target) {
+      const val = headers[key];
+      return Array.isArray(val) ? val.join(', ') : String(val);
+    }
+  }
+  return '';
 }
 
 /**
@@ -227,26 +236,26 @@ export default async function (ctx) {
   }
 
   const url = req.url || '';
-  const headers = normalizeHeaders(req.headers || {});
+  const headers = req.headers;
 
   // 仅拦截浏览器页面 HTML 导航请求，避免误伤静态资源及 API 请求
-  const accept = headers['accept'] || '';
+  const accept = getHeader(headers, 'accept');
   if (!accept.includes('text/html')) {
     return;
   }
 
   // 若存在 Sec-Fetch-Mode / Sec-Fetch-Dest，仅处理顶层 document 导航
-  const fetchMode = headers['sec-fetch-mode'];
+  const fetchMode = getHeader(headers, 'sec-fetch-mode');
   if (fetchMode && fetchMode !== 'navigate') {
     return;
   }
-  const fetchDest = headers['sec-fetch-dest'];
+  const fetchDest = getHeader(headers, 'sec-fetch-dest');
   if (fetchDest && fetchDest !== 'document') {
     return;
   }
 
   // 放行 NS Connect 客户端自身请求（固定携带 Referer: https://www.nodeseek.com/）及站内跳转
-  if (isNodeSeekReferer(headers['referer'])) {
+  if (isNodeSeekReferer(getHeader(headers, 'referer'))) {
     return;
   }
 
@@ -279,14 +288,12 @@ export default async function (ctx) {
   const webFallbackUrl = buildWebFallbackUrl(url);
   console.log(`[NS Connect] 中转跳转: ${url} -> ${target}`);
 
-  return {
-    response: {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
-      },
-      body: buildRedirectHtml(target, webFallbackUrl),
+  return ctx.respond({
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
     },
-  };
+    body: buildRedirectHtml(target, webFallbackUrl),
+  });
 }
