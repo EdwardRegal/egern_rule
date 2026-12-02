@@ -5,7 +5,7 @@ scriptings:
   - http_request:
       name: NodeSeek 跳转 NS Connect
       match: ^https?://(?:www\.)?nodeseek\.com/
-      script_url: https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect.js
+      script_url: https://raw.githubusercontent.com/EdwardRegal/egern_rule/main/nodeseek_nsconnect.js
       body_required: false
       timeout: 10
 
