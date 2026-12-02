@@ -6,13 +6,13 @@
 
 - **脚本智能版（唯一推荐）**：
   ```
-  https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect.yaml
+  https://raw.githubusercontent.com/EdwardRegal/egern_rule/main/nodeseek_nsconnect.yaml
   ```
   通过 `http_request` 脚本拦截浏览器顶层页面导航请求（`Accept: text/html`），返回 `302` 跳转到 `nsconnect://` 实现毫秒级自动唤起，并自动放行携带同源 `Referer` 且无 `Sec-Fetch-*` 头的 NS Connect 客户端自身请求、`/api/`、`/cdn-cgi/`、`/static/` 及登录路径。
 
 - **纯重写轻量版（已不推荐，仅作参考）**：
   ```
-  https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern/main/nodeseek_nsconnect_lite.yaml
+  https://raw.githubusercontent.com/EdwardRegal/egern_rule/main/nodeseek_nsconnect_lite.yaml
   ```
   > ⚠️ 注意：纯 `url_rewrites` 无法区分浏览器与 NS Connect 客户端请求，且 iOS 浏览器/WebView 会拦截 HTTP 302 跳转 `nsconnect://` 并提示「加载失败：不支持的 URL」，请直接使用上方的脚本智能版。
 
