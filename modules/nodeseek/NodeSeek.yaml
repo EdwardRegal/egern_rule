@@ -1,0 +1,12 @@
+name: NodeSeek 跳转
+description: 用 NS Connect 打开 NodeSeek 帖子和用户主页
+scriptings:
+  - http_request:
+      name: NodeSeek 链接重定向
+      match: '^https?://(?:www\.)?nodeseek\.com/(?:post-[1-9][0-9]*(?:-[1-9][0-9]*)?|space/[1-9][0-9]*)/?(?:\?[^#]*)?$'
+      script_url: './NodeSeekRedirect.js'
+      timeout: 10
+mitm:
+  hostnames:
+    - nodeseek.com
+    - www.nodeseek.com
