@@ -4,7 +4,7 @@ scriptings:
   - http_request:
       name: NodeSeek 链接重定向
       match: '^https?://(?:www\.)?nodeseek\.com/(?:post-[1-9][0-9]*(?:-[1-9][0-9]*)?|space/[1-9][0-9]*)/?(?:\?[^#]*)?$'
-      script_url: './NodeSeekRedirect.js'
+      script_url: 'https://raw.githubusercontent.com/EdwardRegal/egern_rule/main/modules/nodeseek/NodeSeekRedirect.js'
       timeout: 10
 mitm:
   hostnames:
